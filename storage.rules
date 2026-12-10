@@ -1,0 +1,113 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isStaffOrAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'brandontanner9824@gmail.com' ||
+        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) ||
+        firestore.exists(/databases/(default)/documents/staffRoles/$(request.auth.uid))
+      );
+    }
+
+    // Public catalog images, 360 frames, videos, and downloadable manuals/datasheets
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 50 * 1024 * 1024 &&
+        (
+          request.resource.contentType.matches('image/.*') ||
+          request.resource.contentType.matches('video/.*') ||
+          request.resource.contentType == 'application/pdf'
+        );
+    }
+
+    match /categories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+
+    match /brands/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() && request.resource.size < 15 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+
+    match /blog/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+
+    // Unified CMS Media Library (images, videos, PDFs, brochures, guides)
+    match /media/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 50 * 1024 * 1024 &&
+        (
+          request.resource.contentType.matches('image/.*') ||
+          request.resource.contentType.matches('video/.*') ||
+          request.resource.contentType == 'application/pdf'
+        );
+    }
+
+    match /videos/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 100 * 1024 * 1024 &&
+        request.resource.contentType.matches('video/.*');
+    }
+
+    match /pdfs/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        request.resource.contentType == 'application/pdf';
+    }
+
+    match /brochures/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        (
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType.matches('image/.*')
+        );
+    }
+
+    match /guides/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaffOrAdmin() &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        (
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType.matches('image/.*')
+        );
+    }
+
+    // Customer photo reviews
+    match /reviews/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.size < 8 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    // Customer private uploads
+    match /customers/{userId}/{allPaths=**} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Invoices, quotations, and purchase order PDFs
+    match /documents/{userId}/{allPaths=**} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isStaffOrAdmin());
+      allow write: if isStaffOrAdmin() && request.resource.size < 20 * 1024 * 1024;
+    }
+  }
+}

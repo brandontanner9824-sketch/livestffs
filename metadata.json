@@ -1,0 +1,6 @@
+{
+  "name": "SuppliesForSales.com",
+  "description": "Enterprise-grade multi-category marketplace and online store powered by Firebase Firestore, Authentication, and Cloud Storage.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

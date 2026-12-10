@@ -1,0 +1,1031 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product stored in Firestore with pricing, stock, specifications, attributes, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 240, "pattern": "^[a-z0-9\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "brandId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subcategoryId": { "type": "string", "maxLength": 128 },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "productTypeId": { "type": "string", "maxLength": 128 },
+        "categoryPath": { "type": "array", "description": "Ancestor category IDs for fast hierarchy queries (max 8)." },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "shortDescription": { "type": "string", "maxLength": 2500 },
+        "longDescription": { "type": "string", "maxLength": 25000 },
+        "mainImage": { "type": "string", "maxLength": 1000 },
+        "galleryImages": { "type": "array", "description": "Firebase Storage image URLs (max 24)." },
+        "optimizedImages": { "type": "object", "description": "Responsive WebP Firebase Storage variants." },
+        "stockQuantity": { "type": "integer" },
+        "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock", "backorder"] },
+        "weight": { "type": "number" },
+        "length": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "attributes": { "type": "object" },
+        "specifications": { "type": "object" },
+        "tags": { "type": "array" },
+        "searchTokens": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "string", "maxLength": 400 },
+        "googleProductCategory": { "type": "string", "maxLength": 240 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierSku": { "type": "string", "maxLength": 64 },
+        "supplierCost": { "type": "number" },
+        "supplierLeadTime": { "type": "string", "maxLength": 120 },
+        "condition": { "type": "string", "maxLength": 40 },
+        "taxClass": { "type": "string", "maxLength": 64 },
+        "countryOfOrigin": { "type": "string", "maxLength": 120 },
+        "warranty": { "type": "string", "maxLength": 240 },
+        "shippingInfo": { "type": "string", "maxLength": 400 },
+        "returnInfo": { "type": "string", "maxLength": 400 },
+        "highlights": { "type": "array" },
+        "view360Images": { "type": "array" },
+        "videos": { "type": "array" },
+        "isBundle": { "type": "boolean" },
+        "bundleDiscount": { "type": "number" },
+        "bundleItems": { "type": "array" },
+        "relatedProductIds": { "type": "array" },
+        "accessoryIds": { "type": "array" },
+        "upsellIds": { "type": "array" },
+        "replacementPartIds": { "type": "array" },
+        "alternativeIds": { "type": "array" },
+        "crossSellIds": { "type": "array" },
+        "faqItems": { "type": "array" },
+        "aiLockedFields": { "type": "array" },
+        "categoryName": { "type": "string", "maxLength": 160 },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "languageCode": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "slug", "sku", "categoryId", "price", "currency", "stockQuantity", "stockStatus", "status", "createdAt", "updatedAt"]
+    },
+    "ProductVariant": {
+      "title": "ProductVariant",
+      "description": "SKU-level product variant with independent stock, price, barcode, and image.",
+      "type": "object",
+      "properties": {
+        "variantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stockQuantity": { "type": "integer" },
+        "image": { "type": "string", "maxLength": 1000 },
+        "attributes": { "type": "object" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["variantId", "productId", "sku", "price", "stockQuantity", "attributes", "status"]
+    },
+    "ProductDocument": {
+      "title": "ProductDocument",
+      "description": "Downloadable PDF manual, datasheet, certificate, or warranty document.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "docType": { "type": "string", "enum": ["manual", "datasheet", "certificate", "catalogue", "safety", "warranty"] },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "productId", "title", "docType", "fileUrl", "createdAt"]
+    },
+    "ProductQuestion": {
+      "title": "ProductQuestion",
+      "description": "Customer product Q&A and admin answers.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["product", "compatibility", "delivery", "installation"] },
+        "question": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "answered"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "productId", "customerId", "category", "question", "status", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit log of inventory adjustments, PO receipts, and sales movements.",
+      "type": "object",
+      "properties": {
+        "movementId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "warehouseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "movementType": { "type": "string", "enum": ["purchase_order", "sales_order", "adjustment", "transfer", "return"] },
+        "quantityDelta": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["movementId", "productId", "warehouseId", "movementType", "quantityDelta", "createdBy", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "4-level hierarchical category node (Level 1 Main, Level 2 Sub, Level 3 Department, Level 4 Product Type).",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "parentCategory": { "type": "string", "maxLength": 128 },
+        "level": { "type": "integer" },
+        "ancestorIds": { "type": "array" },
+        "fullPath": { "type": "string", "maxLength": 400 },
+        "icon": { "type": "string", "maxLength": 80 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "googleCategoryId": { "type": "string", "maxLength": 120 },
+        "featured": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "categoryName", "slug", "level", "sortOrder", "status", "createdAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Marketplace brand directory entry with logo, banner, categories, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "logo": { "type": "string", "maxLength": 1000 },
+        "banner": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "website": { "type": "string", "maxLength": 400 },
+        "categoryIds": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["brandId", "brandName", "slug", "status"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Authenticated customer account containing PII, addresses, loyalty points, and cart references.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "billingAddress": { "type": "object" },
+        "shippingAddress": { "type": "object" },
+        "wishlist": { "type": "array" },
+        "comparisonList": { "type": "array" },
+        "savedCarts": { "type": "array" },
+        "loyaltyPoints": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "fullName", "email", "loyaltyPoints", "status", "createdAt", "lastLogin"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with totals, payment status, fulfillment status, and tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shipping": { "type": "number" },
+        "tax": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"] },
+        "trackingNumber": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "shippingAddress": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "items", "subtotal", "discount", "shipping", "tax", "grandTotal", "currency", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Normalized order line item for analytics and fulfillment.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "quantity": { "type": "integer" },
+        "price": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["orderId", "customerId", "productId", "sku", "productName", "quantity", "price", "lineTotal"]
+    },
+    "Inventory": {
+      "title": "Inventory",
+      "description": "Multi-warehouse stock allocation per product and warehouse.",
+      "type": "object",
+      "properties": {
+        "inventoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "warehouseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantityAvailable": { "type": "integer" },
+        "quantityReserved": { "type": "integer" },
+        "reorderLevel": { "type": "integer" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inventoryId", "productId", "warehouseId", "quantityAvailable", "quantityReserved", "reorderLevel", "lastUpdated"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Fulfillment center or inventory location.",
+      "type": "object",
+      "properties": {
+        "warehouseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "warehouseName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "manager": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["warehouseId", "warehouseName", "location"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor/supplier directory record.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contactPerson": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "website": { "type": "string", "maxLength": 400 },
+        "address": { "type": "string", "maxLength": 400 },
+        "paymentTerms": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["supplierId", "supplierName", "status"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Supplier procurement order.",
+      "type": "object",
+      "properties": {
+        "purchaseOrderNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "ordered", "received", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["purchaseOrderNumber", "supplierId", "items", "subtotal", "tax", "total", "status", "createdAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "B2B/customer sales quotation.",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "validUntil": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "sent", "accepted", "expired", "converted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteNumber", "customerId", "items", "subtotal", "tax", "total", "validUntil", "status", "createdAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer billing invoice linked to an order.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["unpaid", "paid", "overdue", "void"] },
+        "dueDate": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "orderId", "customerId", "subtotal", "tax", "total", "status", "dueDate", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review with moderation flag.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "productId", "customerId", "rating", "title", "comment", "approved", "createdAt"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Customer saved wishlist product IDs.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "productIds", "updatedAt"]
+    },
+    "CompareProducts": {
+      "title": "CompareProducts",
+      "description": "Customer product comparison list.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "productIds", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minimumSpend": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 64 },
+        "expiryDate": { "type": "string", "maxLength": 64 },
+        "usageLimit": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["code", "discountType", "discountValue", "minimumSpend", "status"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Storefront hero and promotional banners.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "buttonText": { "type": "string", "maxLength": 60 },
+        "buttonLink": { "type": "string", "maxLength": 400 },
+        "startDate": { "type": "string", "maxLength": 64 },
+        "endDate": { "type": "string", "maxLength": 64 },
+        "sortOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["title", "image", "buttonText", "buttonLink", "status"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "SEO editorial article or buying guide.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-z0-9\\-]+$" },
+        "featuredImage": { "type": "string", "maxLength": 1000 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "publishedDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "status", "publishedDate"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront configuration, SEO defaults, analytics, and Google Merchant Center integration.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "supportEmail": { "type": "string", "maxLength": 200 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "logo": { "type": "string", "maxLength": 1000 },
+        "favicon": { "type": "string", "maxLength": 1000 },
+        "socialLinks": { "type": "object" },
+        "seoDefaults": { "type": "object" },
+        "merchantCenterSettings": { "type": "object" },
+        "analyticsSettings": { "type": "object" }
+      },
+      "required": ["companyName"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "RBAC permission assignment for staff members.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "manager", "catalog", "warehouse", "support"] },
+        "permissions": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "suspended"] }
+      },
+      "required": ["userId", "role", "permissions", "status"]
+    },
+    "CmsPage": {
+      "title": "CmsPage",
+      "description": "Language-isolated CMS page, landing page, or brand page built with visual drag-and-drop blocks and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-z0-9\\-]+$" },
+        "pageType": { "type": "string", "enum": ["homepage", "category", "landing", "brand", "promotional", "seasonal", "buying_guide", "faq", "policy", "contact", "support", "custom"] },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "scheduled", "published", "archived", "rejected"] },
+        "version": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "canonicalUrl": { "type": "string", "maxLength": 400 },
+        "ogTitle": { "type": "string", "maxLength": 160 },
+        "ogDescription": { "type": "string", "maxLength": 320 },
+        "ogImage": { "type": "string", "maxLength": 1000 },
+        "schemaType": { "type": "string", "maxLength": 64 },
+        "blocks": { "type": "array" },
+        "author": { "type": "string", "maxLength": 120 },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageId", "language", "title", "slug", "pageType", "status", "blocks", "updatedAt"]
+    },
+    "EditorialContent": {
+      "title": "EditorialContent",
+      "description": "Language-isolated article, blog post, or structured buying guide with approval workflow and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "kind": { "type": "string", "enum": ["article", "blog", "guide"] },
+        "format": { "type": "string", "enum": ["buying_guide", "industry_news", "product_review", "comparison", "how_to", "product_update", "seasonal_guide", "business_content"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-z0-9\\-]+$" },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "featuredImage": { "type": "string", "maxLength": 1000 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "brandId": { "type": "string", "maxLength": 128 },
+        "linkedProductIds": { "type": "array" },
+        "guideSections": { "type": "array" },
+        "readTimeMinutes": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "canonicalUrl": { "type": "string", "maxLength": 400 },
+        "schemaType": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "scheduled", "published", "archived", "rejected"] },
+        "author": { "type": "string", "maxLength": 120 },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "publishedDate": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "language", "kind", "title", "slug", "content", "status", "updatedAt"]
+    },
+    "FaqEntry": {
+      "title": "FaqEntry",
+      "description": "Language-isolated dynamic FAQ entry scoped to product, category, brand, shipping, warranty, or returns.",
+      "type": "object",
+      "properties": {
+        "faqId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "scope": { "type": "string", "enum": ["product", "category", "brand", "shipping", "warranty", "returns", "general"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "question": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "answer": { "type": "string", "minLength": 3, "maxLength": 4000 },
+        "sortOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "scheduled", "published", "archived", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["faqId", "language", "scope", "question", "answer", "status", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Language-isolated promotion, flash sale, bundle deal, or wholesale pricing campaign.",
+      "type": "object",
+      "properties": {
+        "promotionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "promotionType": { "type": "string", "enum": ["percentage", "fixed", "free_shipping", "category", "brand", "customer", "wholesale", "bundle", "limited_time", "flash_sale"] },
+        "discountValue": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "targetCategoryId": { "type": "string", "maxLength": 128 },
+        "targetBrandId": { "type": "string", "maxLength": 128 },
+        "targetCustomerType": { "type": "string", "maxLength": 40 },
+        "startAt": { "type": "string", "maxLength": 64 },
+        "endAt": { "type": "string", "maxLength": 64 },
+        "stockLimit": { "type": "integer" },
+        "claimedCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "scheduled", "paused", "ended"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["promotionId", "language", "title", "promotionType", "discountValue", "status", "updatedAt"]
+    },
+    "MarketingCampaign": {
+      "title": "MarketingCampaign",
+      "description": "Language-isolated omnichannel marketing campaign (email, SMS, push, flash alert, abandoned cart).",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "channel": { "type": "string", "enum": ["email", "sms", "web_push", "mobile_push"] },
+        "triggerType": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 240 },
+        "body": { "type": "string", "maxLength": 10000 },
+        "segmentId": { "type": "string", "maxLength": 128 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "sentCount": { "type": "integer" },
+        "clicks": { "type": "integer" },
+        "conversions": { "type": "integer" },
+        "revenueEur": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "active", "paused", "completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["campaignId", "language", "name", "channel", "status", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Language-specific newsletter subscriber with category interest preferences.",
+      "type": "object",
+      "properties": {
+        "newsletterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "name": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "interests": { "type": "array" },
+        "marketingOptIn": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["subscribed", "unsubscribed"] },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["newsletterId", "language", "email", "marketingOptIn", "status", "subscribedAt"]
+    },
+    "EmailTemplate": {
+      "title": "EmailTemplate",
+      "description": "Language-isolated reusable email template for newsletters, product launches, cart recovery, and alerts.",
+      "type": "object",
+      "properties": {
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "templateType": { "type": "string", "enum": ["newsletter", "product_launch", "special_offer", "abandoned_cart", "back_in_stock", "price_drop", "category_update", "order_followup"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "previewText": { "type": "string", "maxLength": 240 },
+        "bodyHtml": { "type": "string", "maxLength": 20000 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaUrl": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["draft", "approved", "active", "archived"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["templateId", "language", "name", "templateType", "subject", "bodyHtml", "status", "updatedAt"]
+    },
+    "MarketingSegment": {
+      "title": "MarketingSegment",
+      "description": "Audience segmentation rule for targeted campaigns (New, Active, VIP, Wholesale, High Value, Inactive, Interest Groups).",
+      "type": "object",
+      "properties": {
+        "segmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "segmentType": { "type": "string", "enum": ["new_customers", "active_customers", "vip_customers", "wholesale_customers", "high_value_buyers", "inactive_customers", "category_interest"] },
+        "minSpendEur": { "type": "number" },
+        "targetCategoryId": { "type": "string", "maxLength": 128 },
+        "estimatedSize": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["segmentId", "language", "name", "segmentType", "status", "updatedAt"]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "No-code language-isolated homepage section layout and visibility configuration.",
+      "type": "object",
+      "properties": {
+        "sectionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "sectionKey": { "type": "string", "enum": ["hero_banners", "value_pillars", "featured_categories", "flash_deals", "trending_products", "new_arrivals", "best_sellers", "personalized_discovery", "category_showcases", "featured_brands", "catalog_matrix", "trust_and_reviews", "buying_guides", "newsletter"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "sortOrder": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaLink": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionId", "language", "sectionKey", "title", "sortOrder", "enabled", "status", "updatedAt"]
+    },
+    "ContentAnalytic": {
+      "title": "ContentAnalytic",
+      "description": "Content performance tracking record (views, clicks, conversions, dwell time, revenue, source, language).",
+      "type": "object",
+      "properties": {
+        "metricId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "contentType": { "type": "string", "maxLength": 40 },
+        "contentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "views": { "type": "integer" },
+        "clicks": { "type": "integer" },
+        "conversions": { "type": "integer" },
+        "totalTimeSeconds": { "type": "integer" },
+        "revenueEur": { "type": "number" },
+        "trafficSource": { "type": "string", "maxLength": 80 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["metricId", "language", "contentType", "contentId", "views", "clicks", "conversions", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Firebase Storage media library asset metadata (image, video, PDF, brochure, guide, banner, document).",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "assetType": { "type": "string", "enum": ["image", "video", "pdf", "brochure", "guide", "banner", "document"] },
+        "folder": { "type": "string", "maxLength": 64 },
+        "fileUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "integer" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "uploadedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetId", "title", "assetType", "fileUrl", "createdAt"]
+    },
+    "NotificationBroadcast": {
+      "title": "NotificationBroadcast",
+      "description": "Multi-channel notification log across email, push, SMS, account, promotional, and system alerts.",
+      "type": "object",
+      "properties": {
+        "notifId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "channel": { "type": "string", "enum": ["email", "push", "sms", "account", "promotional", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "segmentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "sent"] },
+        "recipientCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notifId", "language", "channel", "title", "message", "status", "createdAt"]
+    },
+    "AffiliatePartner": {
+      "title": "AffiliatePartner",
+      "description": "Affiliate partner referral code, commission rate, and attribution ledger.",
+      "type": "object",
+      "properties": {
+        "affiliateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "referralCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "commissionPercent": { "type": "number" },
+        "clicks": { "type": "integer" },
+        "conversions": { "type": "integer" },
+        "salesAttributedEur": { "type": "number" },
+        "commissionOwedEur": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "pending", "paused"] }
+      },
+      "required": ["affiliateId", "partnerName", "email", "referralCode", "commissionPercent", "status"]
+    },
+    "AiRecommendation": {
+      "title": "AiRecommendation",
+      "description": "AI Product Intelligence recommendation queue item backed strictly by verbatim source evidence.",
+      "type": "object",
+      "properties": {
+        "recommendationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": { "type": "string", "enum": ["classification", "category_fix", "attribute_extraction", "description_rewrite", "relationship", "image_issue", "duplicate_merge", "seo_fix", "language_fix"] },
+        "targetType": { "type": "string", "enum": ["product", "category", "brand"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "confidence": { "type": "number" },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "evidenceSnippets": { "type": "array" },
+        "proposedPatch": { "type": "object" },
+        "previousSnapshot": { "type": "object" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "auto_applied", "reverted"] },
+        "autoSafeEligible": { "type": "boolean" },
+        "adminLockProtected": { "type": "boolean" },
+        "reviewedBy": { "type": "string", "maxLength": 200 },
+        "rejectionReason": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recommendationId", "module", "targetType", "targetId", "targetName", "language", "title", "summary", "confidence", "priority", "evidenceSnippets", "proposedPatch", "previousSnapshot", "status", "autoSafeEligible", "adminLockProtected", "createdAt", "updatedAt"]
+    },
+    "AiApprovalHistory": {
+      "title": "AiApprovalHistory",
+      "description": "Immutable audit ledger of AI recommendation approvals, rejections, auto-applies, rollbacks, and overrides.",
+      "type": "object",
+      "properties": {
+        "historyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recommendationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["product", "category", "brand"] },
+        "module": { "type": "string", "enum": ["classification", "category_fix", "attribute_extraction", "description_rewrite", "relationship", "image_issue", "duplicate_merge", "seo_fix", "language_fix"] },
+        "action": { "type": "string", "enum": ["approved", "rejected", "auto_applied", "reverted", "manual_override"] },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 600 },
+        "appliedPatch": { "type": "object" },
+        "previousSnapshot": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["historyId", "recommendationId", "targetId", "targetType", "module", "action", "actorEmail", "actorUid", "appliedPatch", "previousSnapshot", "createdAt"]
+    },
+    "AiLearningRule": {
+      "title": "AiLearningRule",
+      "description": "Learned catalog classification, relationship, lock, and suppression rule derived from admin corrections.",
+      "type": "object",
+      "properties": {
+        "ruleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ruleType": { "type": "string", "enum": ["category_mapping", "brand_mapping", "attribute_mapping", "relationship_pair", "rejected_suggestion", "language_override", "field_lock"] },
+        "matchKey": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "targetValue": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "language": { "type": "string", "enum": ["en", "de", "es", "fr", "it", "nl", "pt", "pl", "sv", "no", "ro"] },
+        "confidenceBoost": { "type": "number" },
+        "rejected": { "type": "boolean" },
+        "sourceRecommendationId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "hitCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ruleId", "ruleType", "matchKey", "targetValue", "confidenceBoost", "rejected", "createdBy", "hitCount", "active", "createdAt", "updatedAt"]
+    },
+    "AiIntelligenceReport": {
+      "title": "AiIntelligenceReport",
+      "description": "Scheduled daily, weekly, and monthly executive AI catalog intelligence health digest.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cadence": { "type": "string", "enum": ["daily", "weekly", "monthly", "on_demand"] },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "totalProducts": { "type": "integer" },
+        "catalogueHealthScore": { "type": "number" },
+        "seoHealthScore": { "type": "number" },
+        "translationCoverageScore": { "type": "number" },
+        "averageProductScore": { "type": "number" },
+        "languageBreakdown": { "type": "object" },
+        "categoryConflictsCount": { "type": "integer" },
+        "duplicateGroupsCount": { "type": "integer" },
+        "imageAuditIssuesCount": { "type": "integer" },
+        "pendingRecommendationsCount": { "type": "integer" },
+        "priorityTasks": { "type": "array" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 4000 }
+      },
+      "required": ["reportId", "cadence", "generatedAt", "totalProducts", "catalogueHealthScore", "seoHealthScore", "translationCoverageScore", "averageProductScore", "languageBreakdown", "categoryConflictsCount", "duplicateGroupsCount", "imageAuditIssuesCount", "pendingRecommendationsCount", "priorityTasks", "summary"]
+    },
+    "AiEngineSettings": {
+      "title": "AiEngineSettings",
+      "description": "Global continuous monitoring and safe approval governance settings for AI Product Intelligence.",
+      "type": "object",
+      "properties": {
+        "settingId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "continuousMonitoringEnabled": { "type": "boolean" },
+        "scanIntervalMinutes": { "type": "integer" },
+        "autoApproveFormattingOnly": { "type": "boolean" },
+        "autoApproveConfidenceThreshold": { "type": "number" },
+        "strictNoSpecInvention": { "type": "boolean" },
+        "strictLanguageIsolation": { "type": "boolean" },
+        "batchSize": { "type": "integer" },
+        "lastScanAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["settingId", "continuousMonitoringEnabled", "scanIntervalMinutes", "autoApproveFormattingOnly", "autoApproveConfidenceThreshold", "strictNoSpecInvention", "strictLanguageIsolation", "batchSize", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Master product catalog with 4-level category references, attributes, specs, and SEO fields."
+    },
+    "/products/{productId}/variants/{variantId}": {
+      "schema": { "$ref": "#/entities/ProductVariant" },
+      "description": "SKU-level variants under a product."
+    },
+    "/products/{productId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/ProductDocument" },
+      "description": "Downloadable product PDF manuals, datasheets, and certificates."
+    },
+    "/products/{productId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/ProductQuestion" },
+      "description": "Customer product questions and admin answers."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Warehouse stock movement audit ledger."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Unlimited 4-level hierarchical category nodes."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Marketplace brand directory entries."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer profiles isolated per user UID (PII protected)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase orders."
+    },
+    "/orderItems/{orderItemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Normalized order line items scoped by customerId and orderId."
+    },
+    "/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/Inventory" },
+      "description": "Per-warehouse product inventory balances."
+    },
+    "/warehouses/{warehouseId}": {
+      "schema": { "$ref": "#/entities/Warehouse" },
+      "description": "Physical fulfillment warehouses."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier and vendor records."
+    },
+    "/purchaseOrders/{purchaseOrderId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Procurement purchase orders to suppliers."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Customer price quotations."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Customer invoices linked to orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews with admin moderation."
+    },
+    "/wishlists/{customerId}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "Customer wishlist product IDs."
+    },
+    "/compareProducts/{customerId}": {
+      "schema": { "$ref": "#/entities/CompareProducts" },
+      "description": "Customer product comparison list."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount coupons."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Language-isolated and behavior-targeted hero and promotional banners."
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Legacy blog posts collection."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Language-isolated CMS pages with drag-and-drop blocks and approval workflows."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/EditorialContent" },
+      "description": "Language-isolated technical and commercial articles."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/EditorialContent" },
+      "description": "Language-isolated blog articles."
+    },
+    "/guides/{guideId}": {
+      "schema": { "$ref": "#/entities/EditorialContent" },
+      "description": "Language-isolated structured buying and selection guides."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqEntry" },
+      "description": "Language-isolated FAQs categorized by product, category, brand, shipping, warranty, and returns."
+    },
+    "/promotions/{promotionId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Language-isolated promotional rules, bundles, and flash sales."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/MarketingCampaign" },
+      "description": "Omnichannel marketing automation campaigns."
+    },
+    "/newsletters/{newsletterId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records."
+    },
+    "/emailTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/EmailTemplate" },
+      "description": "Language-isolated reusable email campaign templates."
+    },
+    "/marketingSegments/{segmentId}": {
+      "schema": { "$ref": "#/entities/MarketingSegment" },
+      "description": "Customer segmentation cohorts for targeted promotions and notifications."
+    },
+    "/homepageSections/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomepageSection" },
+      "description": "Language-isolated homepage section arrangement and configuration."
+    },
+    "/brandPages/{brandPageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Language-isolated custom brand hub pages."
+    },
+    "/landingPages/{landingPageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Language-isolated campaign and seasonal landing pages."
+    },
+    "/contentAnalytics/{metricId}": {
+      "schema": { "$ref": "#/entities/ContentAnalytic" },
+      "description": "Content engagement and attribution metrics."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Firebase Storage media library metadata index."
+    },
+    "/notificationsLog/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationBroadcast" },
+      "description": "Omnichannel notification dispatch log."
+    },
+    "/affiliates/{affiliateId}": {
+      "schema": { "$ref": "#/entities/AffiliatePartner" },
+      "description": "Affiliate referral partner accounts and conversion stats."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global storefront configuration and integrations."
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Staff RBAC assignments managed by administrators."
+    },
+    "/aiRecommendations/{recommendationId}": {
+      "schema": { "$ref": "#/entities/AiRecommendation" },
+      "description": "Internal AI Product Intelligence recommendation queue awaiting approval or applied."
+    },
+    "/aiApprovalHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/AiApprovalHistory" },
+      "description": "Immutable audit ledger of AI recommendation decisions and admin overrides."
+    },
+    "/aiLearningRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AiLearningRule" },
+      "description": "Learned classification, relationship, lock, and suppression rules from admin decisions."
+    },
+    "/aiReports/{reportId}": {
+      "schema": { "$ref": "#/entities/AiIntelligenceReport" },
+      "description": "Scheduled daily, weekly, and monthly executive AI catalog intelligence reports."
+    },
+    "/aiSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AiEngineSettings" },
+      "description": "AI Product Intelligence monitoring and approval governance configuration."
+    }
+  }
+}
